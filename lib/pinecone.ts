@@ -37,4 +37,7 @@ export async function loadS3IntoPinecone(file_key: string) {
   });
 
   const pages = (await loader.load()) as PDFPage[];
+  console.log("total pages:", pages.length);
+console.log("first page full:", JSON.stringify(pages[0], null, 2));
+return pages;
 }

@@ -17,7 +17,9 @@ export async function POST(req: NextRequest) {
     const { file_key, file_name } = body;
     console.log("Received file_key:", file_key);
     console.log("Received file_name:", file_name);
-    await loadS3IntoPinecone(file_key, file_name);
+    const pages=await loadS3IntoPinecone(file_key, file_name);
+    console.log("Loaded pages into Pinecone:", pages);
+
 
     if (!file_key || !file_name) {
       return NextResponse.json(
