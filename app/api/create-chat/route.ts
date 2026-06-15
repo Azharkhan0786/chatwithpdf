@@ -3,11 +3,12 @@ import { auth } from "@clerk/nextjs/server";
 import { db } from "@/lib/db";
 import { chats } from "@/lib/db/schema";
 import { getS3Url } from "@/lib/s3";
+import { loadS3IntoPinecone } from "@/lib/pinecone";
 
 export async function POST(req: NextRequest) {
   try {
     const { userId } = await auth();
-    
+
     if (!userId) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
@@ -16,11 +17,12 @@ export async function POST(req: NextRequest) {
     const { file_key, file_name } = body;
     console.log("Received file_key:", file_key);
     console.log("Received file_name:", file_name);
+    await loadS3IntoPinecone(file_key, file_name);
 
     if (!file_key || !file_name) {
       return NextResponse.json(
         { error: "file_key and file_name are required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -41,9 +43,7 @@ export async function POST(req: NextRequest) {
     console.error("Error creating chat:", error);
     return NextResponse.json(
       { error: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-
-
