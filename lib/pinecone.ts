@@ -24,6 +24,8 @@ export async function loadS3IntoPinecone(file_key: string) {
   if (!file_name) {
     throw new Error("Failed to download file from S3");
   }
+
+  //2. Load PDF
   console.log("loading pdf into memory" + file_name);
 
   const loader = new PDFLoader(file_name, {
@@ -39,5 +41,8 @@ export async function loadS3IntoPinecone(file_key: string) {
   });
 
   const pages = (await loader.load()) as PDFPage[];
+
+  //3. split into chunks or split and segment the pdf into pages
+   
   
 }
