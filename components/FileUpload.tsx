@@ -130,6 +130,8 @@ const FileUpload = () => {
   const { getRootProps, getInputProps } = useDropzone({
     accept: { "application/pdf": [".pdf"] },
     maxFiles: 1,
+    // disable the dropzone while uploading or when the mutation is loading
+    disabled: uploading || isLoading,
     onDrop: async (acceptedFiles) => {
       const file = acceptedFiles[0];
       if (file.size > 10 * 1024 * 1024) {
@@ -163,12 +165,16 @@ const FileUpload = () => {
       }
     },
   });
+  const isDisabled = uploading || isLoading;
+
   return (
     <div className="p-2 bg-white rounded-xl">
       <div
         {...getRootProps({
-          className:
-            "border-dashed border-2 rounded-xl cursor-pointer bg-gray-50 py-8 flex justify-center items-center flex-col",
+          className: `border-dashed border-2 rounded-xl bg-gray-50 py-8 flex justify-center items-center flex-col transition-opacity duration-150 ${
+            isDisabled ? "opacity-60 cursor-not-allowed pointer-events-none" : "cursor-pointer"
+          }`,
+          "aria-disabled": isDisabled,
         })}
       >
         <input {...getInputProps()} />

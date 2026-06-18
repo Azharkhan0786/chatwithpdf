@@ -19,6 +19,7 @@ export async function uploadToS3(file: File): Promise<{ file_key: string; file_n
         Key: file_key,
         Body: await file.arrayBuffer(),
        ContentType: file.type,
+      //  ACL:"public-read"
       };
       s3.putObject(
         params,
